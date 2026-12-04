@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>吉田仁人の魅力と人気動画 インタラクティブ・ガイド</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      background-color: #FAF8F5;
+      color: #1E293B;
+      font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Meiryo", sans-serif;
+    }
+    .chart-container {
+      position: relative;
+      width: 100%;
+      max-width: 650px;
+      margin-left: auto;
+      margin-right: auto;
+      height: 320px;
+      max-height: 400px;
+    }
+    @media (min-width: 768px) {
+      .chart-container {
+        height: 380px;
+      }
+    }
+    .chart-container-tall {
+      position: relative;
+      width: 100%;
+      max-width: 760px;
+      margin-left: auto;
+      margin-right: auto;
+      height: 380px;
+      max-height: 460px;
+    }
+    @media (min-width: 768px) {
+      .chart-container-tall {
+        height: 440px;
+      }
+    }
+    .tab-active {
+      background-color: #D97706;
+      color: #FFFFFF;
+      border-color: #D97706;
+    }
+    .pill-active {
+      background-color: #1E293B;
+      color: #FFFFFF;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-200 selection:text-slate-900">
+
+<!-- Chosen Palette: Warm Ivory & Mellow Amber (温かみのあるアイボリー背景 #FAF8F5 に、吉田仁人さんのイメージカラーを上品に調和させたアンバーゴールド #D97706 と落ち着いたチャコールグレー #1E293B を組み合わせたミニマル配色) -->
+<!-- Application Structure Plan: レポートの網羅的な定性・定量データをユーザーが能動的に探索できるよう、①エグゼクティブサマリー＆主要指標（全体像の把握）、②支持される5つの理由インタラクティブ分析（レーダーチャートと連動した詳細インサイト切り替え）、③公式MV・動画再生数データダッシュボード（カテゴリ絞り込み可能な横棒グラフ＋詳細インスペクター）、④ファン推し「沼落ち」定番コンテンツ＆マイ視聴リスト（ジャンル絞り込み・キーワード検索・ブックマーク機能）、⑤パーソナライズ鑑賞ルート診断（興味の入り口に応じた3ステップ推奨動画ガイド）の5セクション構成を採用。単なる文章の羅列ではなく、データ比較とエピソード探索をシームレスに行き来できる情報設計とした。 -->
+<!-- Visualization & Content Choices: 1) 支持理由の多面性 -> 目的: 5つの魅力のバランスを直感的に把握 -> 表現: Chart.js レーダーチャート ＋ インタラクティブ詳細パネル -> 操作: 項目クリックでエピソードや発言を深掘り -> 理由: パフォーマンスとトーク力等のギャップを視覚化するため（Canvas使用・SVG不使用）。 2) 公式動画再生回数（2026/12/1時点集計） -> 目的: 1.5億回超の代表曲からソロ曲までの規模比較 -> 表現: Chart.js 水平棒グラフ ＋ 詳細ビュー -> 操作: カテゴリ切替とバー選択で注目ポイントを連動表示 -> 理由: 長い日本語曲名の視認性を確保しつつ定量比較するため（16文字折り返しロジック実装・SVG不使用）。 3) 沼落ち定番動画群 -> 目的: 再生数以外の定性的魅力の整理 -> 表現: フィルタリング可能なカードグリッド ＋ マイリスト機能 -> 操作: ジャンル・検索・お気に入り登録 -> 理由: ユーザーが次に観るべき動画を自分でキュレーションできるようにするため。 -->
+<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+  <header class="sticky top-0 z-40 bg-[#FAF8F5]/95 backdrop-blur border-b border-stone-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-amber-500 text-white font-bold text-sm shadow-sm">仁</span>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-900">吉田仁人 魅力＆人気動画ガイド</h1>
+          <p class="text-xs text-stone-500 hidden sm:block">M!LKリーダーの支持理由・実績データ・沼落ちコンテンツ分析</p>
+        </div>
+      </div>
+      <nav class="flex flex-wrap items-center gap-1.5 sm:gap-2 text-xs sm:text-sm font-medium">
+        <a href="#section-overview" class="px-2.5 py-1.5 rounded-lg text-stone-700 hover:bg-amber-100/70 transition">概要</a>
+        <a href="#section-reasons" class="px-2.5 py-1.5 rounded-lg text-stone-700 hover:bg-amber-100/70 transition">5つの支持理由</a>
+        <a href="#section-charts" class="px-2.5 py-1.5 rounded-lg text-stone-700 hover:bg-amber-100/70 transition">動画再生数データ</a>
+        <a href="#section-favorites" class="px-2.5 py-1.5 rounded-lg text-stone-700 hover:bg-amber-100/70 transition">沼落ち動画一覧</a>
+        <a href="#section-route" class="px-2.5 py-1.5 rounded-lg bg-amber-600 text-white hover:bg-amber-700 transition shadow-sm">鑑賞ルート診断</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-14">
+
+    <section id="section-overview" class="space-y-6">
+      <div class="bg-white rounded-2xl p-6 sm:p-8 border border-stone-200/80 shadow-sm">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-semibold mb-4">
+          <span>★</span>
+          <span>CORE INSIGHT：なぜ今、吉田仁人にハマる人が急増しているのか？</span>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-snug mb-4">
+          「職人的な歌とダンスの実力」×「王道アイドルらしくない鋭いトークと誠実さ」の強烈なギャップ
+        </h2>
+        <p class="text-stone-600 text-sm sm:text-base leading-relaxed mb-6">
+          このセクションでは、5人組ダンスボーカルグループ・M!LKのリーダーを務める吉田仁人さんが熱狂的な支持を集める全体像と主要指標を概観します。『イイじゃん』や『好きすぎて滅！』のSNSバイラルヒットを入り口にグループへ触れた新規層が、ライブ映像や冠ラジオ番組を通じて彼の高い表現力と誠実な人間性に気づき、深いファン層（「沼」）へと定着していく構造が明らかになっています。
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-[#FAF8F5] rounded-xl p-4 border border-stone-200/70">
+            <div class="text-xs font-semibold text-stone-500 mb-1">代表曲MV 累計再生数</div>
+            <div class="text-2xl font-extrabold text-amber-600">約1億5,072万回</div>
+            <div class="text-xs text-stone-600 mt-1">『好きすぎて滅！』MV（2026/12/1時点・SNS総再生30億回超）</div>
+          </div>
+          <div class="bg-[#FAF8F5] rounded-xl p-4 border border-stone-200/70">
+            <div class="text-xs font-semibold text-stone-500 mb-1">キャリア＆リーダー歴</div>
+            <div class="text-2xl font-extrabold text-slate-900">2018年8月〜</div>
+            <div class="text-xs text-stone-600 mt-1">4歳からステージ経験。2014年結成初期メンバー＆現リーダー</div>
+          </div>
+          <div class="bg-[#FAF8F5] rounded-xl p-4 border border-stone-200/70">
+            <div class="text-xs font-semibold text-stone-500 mb-1">冠生放送ラジオパーソナリティ</div>
+            <div class="text-2xl font-extrabold text-slate-900">毎週木曜 3時間</div>
+            <div class="text-xs text-stone-600 mt-1">文化放送『レコメン！』2023年3月〜。男性リスナー投稿も300通超</div>
+          </div>
+          <div class="bg-[#FAF8F5] rounded-xl p-4 border border-stone-200/70">
+            <div class="text-xs font-semibold text-stone-500 mb-1">マルチな表現領域</div>
+            <div class="text-2xl font-extrabold text-slate-900">5つの顔</div>
+            <div class="text-xs text-stone-600 mt-1">歌＆ダンス・ラジオDJ・俳優（舞台/ドラマ主演）・SSW・動画編集</div>
+          </div>
+        </div>
+
+        <div class="mt-6 pt-6 border-t border-stone-200/80">
+          <div class="text-xs font-bold uppercase tracking-wider text-stone-500 mb-3">新規ファン定着の典型的な「沼落ち」プロセス</div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 items-stretch">
+            <div class="flex items-start gap-3 p-3.5 rounded-xl bg-amber-50/70 border border-amber-200/60">
+              <span class="flex-shrink-0 w-7 h-7 rounded-full bg-amber-500 text-white font-bold text-xs flex items-center justify-center">1</span>
+              <div>
+                <div class="font-bold text-sm text-slate-900">SNSバイラル曲で認知</div>
+                <p class="text-xs text-stone-600 mt-0.5">『イイじゃん』『好きすぎて滅！』のキャッチーな楽曲やダンス動画でグループに出会う。</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3 p-3.5 rounded-xl bg-amber-50/70 border border-amber-200/60">
+              <span class="flex-shrink-0 w-7 h-7 rounded-full bg-amber-600 text-white font-bold text-xs flex items-center justify-center">2</span>
+              <div>
+                <div class="font-bold text-sm text-slate-900">ライブ映像で実力に衝撃</div>
+                <p class="text-xs text-stone-600 mt-0.5">アリーナ映像や定点ダンスを観て、ブレない生歌とキレのあるダンスの「職人技」に惹かれる。</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3 p-3.5 rounded-xl bg-amber-50/70 border border-amber-200/60">
+              <span class="flex-shrink-0 w-7 h-7 rounded-full bg-slate-800 text-white font-bold text-xs flex items-center justify-center">3</span>
+              <div>
+                <div class="font-bold text-sm text-slate-900">ラジオ・人間性で深い沼へ</div>
+                <p class="text-xs text-stone-600 mt-0.5">『レコメン！』の論理的で鋭いトークや平等で誠実なスタンスを知り、熱心なファンへ定着。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="section-reasons" class="space-y-6">
+      <div class="bg-white rounded-2xl p-6 sm:p-8 border border-stone-200/80 shadow-sm">
+        <div class="mb-6">
+          <span class="text-xs font-bold tracking-wider text-amber-700 uppercase">5 PILLARS OF APPEAL</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">吉田仁人がファンから支持される5つの理由</h2>
+          <p class="text-stone-600 text-sm sm:text-base leading-relaxed mt-2">
+            ここでは、ファンの言及やインタビューから浮かび上がった5つの支持理由を多角的に分析します。左側のレーダーチャートまたは下の5つのタブをクリックすると、それぞれの強みを裏付ける具体的なエピソード、プロ意識、本人発言の詳細に切り替わります。
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2 mb-6" id="reason-tabs"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-5 bg-[#FAF8F5] rounded-xl p-4 border border-stone-200/70">
+            <div class="text-center text-xs font-semibold text-stone-500 mb-2">魅力の5要素バランス（クリックでも選択可能）</div>
+            <div class="chart-container">
+              <canvas id="reasonsRadarChart"></canvas>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 bg-[#FAF8F5] rounded-xl p-5 sm:p-6 border border-stone-200/70 min-h-[340px] flex flex-col justify-between" id="reason-detail-card">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="section-charts" class="space-y-6">
+      <div class="bg-white rounded-2xl p-6 sm:p-8 border border-stone-200/80 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+          <div>
+            <span class="text-xs font-bold tracking-wider text-amber-700 uppercase">QUANTITATIVE DATA</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">主要な公式MV・パフォーマンス動画の再生回数</h2>
+            <p class="text-stone-600 text-sm sm:text-base leading-relaxed mt-2">
+              YouTubeデータ集計サイト（2026年12月1日時点）等の実績をもとに、吉田仁人さんのパフォーマンスやソロ・ユニット活動が確認できる主要動画の再生数を比較します。カテゴリボタンで表示対象を絞り込めるほか、グラフのバーや下のリスト項目をクリックすると各動画の見どころが詳しく表示されます。
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-4 border-b border-stone-200">
+          <div class="flex flex-wrap gap-2" id="video-chart-filters">
+            <button data-cat="all" class="chart-filter-btn pill-active px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold border border-slate-800 transition">すべて表示 (13作品)</button>
+            <button data-cat="group_mv" class="chart-filter-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-stone-100 text-stone-700 hover:bg-stone-200 transition">グループ代表MV・PV</button>
+            <button data-cat="dance_live" class="chart-filter-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-stone-100 text-stone-700 hover:bg-stone-200 transition">ライブ・ダンス映像</button>
+            <button data-cat="solo_unit" class="chart-filter-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-stone-100 text-stone-700 hover:bg-stone-200 transition">ソロ・ユニット曲</button>
+          </div>
+          <div class="text-xs text-stone-500">単位：万回（主として2026/12/1時点集計）</div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-8 bg-[#FAF8F5] rounded-xl p-4 border border-stone-200/70">
+            <div class="chart-container-tall">
+              <canvas id="videosBarChart"></canvas>
+            </div>
+          </div>
+
+          <div class="lg:col-span-4 space-y-4">
+            <div id="selected-video-inspector" class="bg-amber-50/80 rounded-xl p-5 border border-amber-200">
+            </div>
+
+            <div class="bg-[#FAF8F5] rounded-xl p-4 border border-stone-200/70 max-h-[240px] overflow-y-auto">
+              <div class="text-xs font-bold text-stone-500 mb-2">表示中の動画リスト（クリックで詳細切替）</div>
+              <ul id="video-quick-list" class="space-y-1.5 text-xs"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="section-favorites" class="space-y-6">
+      <div class="bg-white rounded-2xl p-6 sm:p-8 border border-stone-200/80 shadow-sm">
+        <div class="mb-6">
+          <span class="text-xs font-bold tracking-wider text-amber-700 uppercase">FAN CURATED CONTENT</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">ファン推しの「沼落ち」定番パフォーマンス・企画・ラジオ動画</h2>
+          <p class="text-stone-600 text-sm sm:text-base leading-relaxed mt-2">
+            再生回数ランキングだけでは測れない、ファンのブログやQ&Aで「吉田仁人にハマる決定打」として繰り返し挙げられる定番コンテンツをまとめました。ジャンル絞り込みやキーワード検索で興味のある動画を探し、「★気になる」ボタンで自分だけの視聴チェックリストを作成できます。
+          </p>
+        </div>
+
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 bg-[#FAF8F5] p-4 rounded-xl border border-stone-200/70">
+          <div class="flex flex-wrap gap-2" id="fav-category-filters">
+            <button data-favcat="all" class="fav-cat-btn pill-active px-3 py-1.5 rounded-lg text-xs font-semibold transition">すべて</button>
+            <button data-favcat="performance" class="fav-cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-stone-700 border border-stone-200 hover:bg-stone-100 transition">ダンス・色気</button>
+            <button data-favcat="vocal" class="fav-cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-stone-700 border border-stone-200 hover:bg-stone-100 transition">歌唱・カバー</button>
+            <button data-favcat="variety" class="fav-cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-stone-700 border border-stone-200 hover:bg-stone-100 transition">人柄・YouTube企画</button>
+            <button data-favcat="radio_sns" class="fav-cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-stone-700 border border-stone-200 hover:bg-stone-100 transition">ラジオ・コンビ</button>
+            <button data-favcat="bookmarked" class="fav-cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-100 text-amber-900 border border-amber-300 hover:bg-amber-200 transition">★ マイリスト (<span id="bookmark-count">0</span>)</button>
+          </div>
+          <div class="w-full md:w-64">
+            <input type="text" id="fav-search-input" placeholder="キーワード検索 (例: チラチLOVE, 編集)" class="w-full px-3 py-1.5 text-xs sm:text-sm bg-white border border-stone-300 rounded-lg focus:outline-none focus:border-amber-500">
+          </div>
+        </div>
+
+        <div id="fav-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+        <div class="mt-6 p-4 rounded-xl bg-stone-100/80 border border-stone-200 text-xs text-stone-600 leading-relaxed">
+          <span class="font-bold text-slate-800">💡 演技作品の視聴に関する補足メモ：</span>
+          YouTube（Canva Japan公式）のWebドラマも演技の入り口として話題ですが、前作『拝啓 今日も私と商店街は元気です』は一部で配信終了が惜しまれており、続編『どんな綺麗な朝日より沈む夕日を僕は推す。』では吉田さんの登場が終盤に限られる点にはご留意ください。演技面は主演舞台『FFBE 幻影戦争』や主演ドラマ『溺愛 ～実は、最強ヒーロー～』、主題歌『愛の形』MVから触れるのがおすすめです。
+        </div>
+      </div>
+    </section>
+
+    <section id="section-route" class="space-y-6">
+      <div class="bg-slate-900 text-white rounded-2xl p-6 sm:p-8 shadow-md">
+        <div class="mb-6">
+          <span class="text-xs font-bold tracking-wider text-amber-400 uppercase">INTERACTIVE DISCOVERY GUIDE</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold mt-1">あなたにおすすめの「吉田仁人」鑑賞ルート診断</h2>
+          <p class="text-stone-300 text-sm sm:text-base leading-relaxed mt-2">
+            吉田仁人さんの多面的な魅力を最も効率よく体感できるよう、あなたの今の関心に近い入り口を選んでください。レポートの分析に基づいた最適な3ステップ鑑賞ルートを提示します。
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-6" id="route-selectors">
+          <button data-route="viral" class="route-btn text-left p-4 rounded-xl bg-amber-500 text-slate-950 font-bold border-2 border-amber-400 transition">
+            <div class="text-xs opacity-80 mb-1">入り口 01</div>
+            <div class="text-sm sm:text-base">SNSのバズ曲から気になった</div>
+          </button>
+          <button data-route="skill" class="route-btn text-left p-4 rounded-xl bg-slate-800 text-stone-200 hover:bg-slate-700 border-2 border-transparent transition">
+            <div class="text-xs text-stone-400 mb-1">入り口 02</div>
+            <div class="text-sm sm:text-base">歌やダンスの実力をじっくり観たい</div>
+          </button>
+          <button data-route="talk" class="route-btn text-left p-4 rounded-xl bg-slate-800 text-stone-200 hover:bg-slate-700 border-2 border-transparent transition">
+            <div class="text-xs text-stone-400 mb-1">入り口 03</div>
+            <div class="text-sm sm:text-base">トークの面白さ・人柄を知りたい</div>
+          </button>
+          <button data-route="actor" class="route-btn text-left p-4 rounded-xl bg-slate-800 text-stone-200 hover:bg-slate-700 border-2 border-transparent transition">
+            <div class="text-xs text-stone-400 mb-1">入り口 04</div>
+            <div class="text-sm sm:text-base">ドラマ・俳優姿やソロ曲に惹かれた</div>
+          </button>
+        </div>
+
+        <div id="route-result-container" class="bg-slate-800/90 rounded-xl p-5 sm:p-6 border border-slate-700"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-stone-200 bg-white mt-16 py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center text-xs text-stone-500 space-y-1">
+      <p class="font-semibold text-stone-700">吉田仁人がファンから支持される理由と人気の動画まとめ インタラクティブ・レポート</p>
+      <p>※再生回数等の数値はレポート内の調査時点（主として2026年12月1日時点の集計データ等）に基づきます。</p>
+    </div>
+  </footer>
+
+  <script>
+    const reasonsData = [
+      {
+        id: 0,
+        shortTitle: "① 職人肌の歌＆ダンス",
+        title: "1. 歌とダンスを最高水準で両立する「職人肌」のパフォーマンス力",
+        score: 98,
+        tagline: "余分な“間”のない体幹のキレと、終盤まで質を落とさない徹底した自己管理",
+        summary: "ダンスボーカルグループでは歌唱担当とダンス担当が分かれることも多い中、吉田さんは双方でトップクラスの実力を誇ります。4歳からステージに立ち、ジャズダンスや洋楽ヒップホップのリズム感を身体に染み込ませてきた背景を持ちます。",
+        highlights: [
+          "強固な体幹に支えられ、フレーズ終わりから次の動きへ移る際の余分な準備の“間”がなく、余韻を残したままスパッと切り替わる職人的な表現力。",
+          "低音から高音まで対応し、グループ内では感情的な高音パートやハモリを担当。歌詞の意味を咀嚼して表現を組み立てる。",
+          "ライブ中に体力の1割をあえて温存して終盤まで歌の質を保つ自己管理、ネブライザーや特製ドリンクによる喉ケア、マイクの握り方の矯正まで徹底。",
+          "ラジオで「ウインクができないため、代わりに歌とダンスの全力パフォーマンスに振った」と語る通り、小手先の愛嬌よりも表現の完成度で魅せる。"
+        ],
+        quote: "「ウインクができないため、代わりに歌とダンスの全力パフォーマンスに振った」"
+      },
+      {
+        id: 1,
+        shortTitle: "② 鋭いラジオトーク力",
+        title: "2. 「アイドルらしくない」語彙力とツッコミが光るラジオでのトーク力",
+        score: 95,
+        tagline: "読書とラジオ聴取に裏打ちされた論理的構成力と、愛ある毒舌の心地よさ",
+        summary: "2023年3月から文化放送『M!LK 吉田仁人のレコメン！』（毎週木曜22:00〜25:00）のパーソナリティを担当。アイドルファン以外の層にも届く圧倒的なトークスキルが新規ファン獲得の大きな原動力となっています。",
+        highlights: [
+          "結論から論理的に話す構成力と豊富な語彙力、リスナーやスタッフへのキレのあるツッコミが「26歳とは思えないトーク力」と高評価。",
+          "毒舌や自虐を交えつつも根底に真面目さと気遣いが滲むため下品にならず、深夜AMラジオ特有のリスナーとの共犯感を作るのが巧み。",
+          "男性リスナー限定企画「男ハガキ祭り」では小学生から60代まで300通以上の便りが届き、「ラジオパーソナリティの一人として好き」という声も多数。",
+          "2025年末〜2026年2月の文化放送受験生応援キャンペーンキャラクターでも誠実なエールがSNSで反響を呼び、語り手としての信頼を確立。"
+        ],
+        quote: "「これまで男性アイドルにハマったことがなかったが、『レコメン！』を聴いて好きになった」"
+      },
+      {
+        id: 2,
+        shortTitle: "③ 塩対応の裏の誠実さ",
+        title: "3. 「塩対応」の裏にある平等な誠実さと、人間味あふれるギャップ",
+        score: 92,
+        tagline: "誰にも格差を作らないプロ意識と、ふとした瞬間に見える天然な一面",
+        summary: "甘い言葉を振りまく王道アイドルとは異なり、ライブ中の過剰なファンサを控えたり、特典会で「付き合ってください」と言われれば出口を指さして「お帰りください」と切り返すユーモラスな“塩対応”が話題になります。",
+        highlights: [
+          "ファンコミュニティでは、不愛想さではなく「誰に対しても格差を作らない平等さと、嘘をつかない誠実さの表れ」として好意的に受け止められている。",
+          "普段の会話では優しく丁寧に応じつつ、過剰なファンサを控える分「パフォーマンスでお返しする」という明確なプロ意識を貫く。",
+          "2026年のインタビューでは、対象を「溺愛」して自分を客観視できなくなるのを恐れるため、あえて冷静な距離感を保つ気質を自己分析。",
+          "クールでひねくれた言動の合間に、天然でおっちょこちょいな一面やメンバーへの深い思いやりが見え、他メンバー推しから転じるファンも続出。"
+        ],
+        quote: "「誰に対しても格差を作らない平等さと、パフォーマンスでお返しするプロ意識」"
+      },
+      {
+        id: 3,
+        shortTitle: "④ 俯瞰思考リーダー",
+        title: "4. 「徹底した俯瞰思考」と背中で語るリーダーシップ",
+        score: 94,
+        tagline: "11年間磨き上げた客観視と、「自分がいちばん謙虚であること」を重んじる姿勢",
+        summary: "2014年11月の結成初期メンバーであり、タイムキーパー役を経て2018年8月に佐野勇斗さんからリーダーを引き継ぎました。現在ではグループ全員の意見をまとめる精神的支柱として厚い信頼を集めています。",
+        highlights: [
+          "2026年インタビューで自身を「主人公タイプではない」と冷静に見つめ、最大の強みを「11年間磨き上げた徹底した俯瞰思考」と分析。",
+          "グループや主演舞台の座長を務める際も、言葉で煽るのではなく「自分がいちばん謙虚であること」「先頭に立って努力する姿を見せること」を実践。",
+          "稽古時間内にやるべきことをやり切って素早く帰ることでスタッフの労働時間にも配慮するなど、現場全体を見渡すプロ意識を徹底。",
+          "初期メンバー・塩﨑太智さんとの「塩レモン」コンビの信頼関係や、後輩から「口は悪いが本当は優しくて面倒見がいい」と慕われる人望。"
+        ],
+        quote: "「自分がいちばん謙虚であること、普段から先頭に立って努力する姿を見せること」"
+      },
+      {
+        id: 4,
+        shortTitle: "⑤ 多才な表現領域",
+        title: "5. 俳優・シンガーソングライター・動画編集までこなす多才さ",
+        score: 90,
+        tagline: "舞台・ドラマ主演から作詞作曲・ギター弾き語り、YouTube編集まで縦横無尽",
+        summary: "グループ活動と並行し、俳優・ソロアーティスト・動画クリエイターとしても表現の幅を広げ続けています。「表現の世界を探求し続ける姿勢」そのものがファンを惹きつけ続ける要因です。",
+        highlights: [
+          "主演舞台『FINAL FANTASY BRAVE EXVIUS 幻影戦争 THE STAGE』（2024年・2026年）で重厚な殺陣と国王の威厳を体現。",
+          "ドラマ『モトカレ←リトライ』や初主演ドラマ『溺愛 ～実は、最強ヒーロー～』（2026年10月〜）等で好演。監督からも「誠実さの中に芯がある」と高評価。",
+          "2024年11月『カーテン』を皮切りに、『藍』『さえない暮らし』『東京』『愛の形』など作詞・作曲・ギター演奏を手がけるソロ作品を継続発表。",
+          "M!LK公式YouTubeで自ら企画立案や動画編集まで担う器用さを発揮し、クリエイターとしてのセンスも光る。"
+        ],
+        quote: "「誠実さ、穏やかさの中に芯があり、憎めない不器用さが滲み出ている」（ドラマ監督評）"
+      }
+    ];
+
+    const videosData = [
+      {
+        id: "sukisugite_mv",
+        title: "M!LK - 好きすぎて滅！(Official MV)",
+        shortLabel: "好きすぎて滅！(MV)",
+        category: "group_mv",
+        categoryName: "グループ代表MV",
+        views: 15072,
+        viewsText: "約1億5,072万回",
+        releaseDate: "2025年10月27日",
+        highlight: "SNS総再生30億回超・第68回日本レコード大賞表彰式登壇の受賞曲。新規ファン流入の最大窓口として圧倒的な拡散力を記録。"
+      },
+      {
+        id: "bakuretsu_mv",
+        title: "M!LK - 爆裂愛してる (Official MV)",
+        shortLabel: "爆裂愛してる (MV)",
+        category: "group_mv",
+        categoryName: "グループ代表MV",
+        views: 10291,
+        viewsText: "約1億291万回",
+        releaseDate: "2026年2月18日",
+        highlight: "1億回再生を突破した2026年の大ヒット両A面シングル曲。中毒性の高い楽曲の中で、吉田さんの安定感抜群の歌声が光る。"
+      },
+      {
+        id: "jikuu_mv",
+        title: "M!LK - 時空超えてユニバース (MV)",
+        shortLabel: "時空超えてユニバース",
+        category: "group_mv",
+        categoryName: "グループ代表MV",
+        views: 5324,
+        viewsText: "約5,324万回",
+        releaseDate: "2026年公開",
+        highlight: "2026年公開のスケール感ある人気MV（Dance Practice版も約370万回再生を記録）。"
+      },
+      {
+        id: "iijan_mv",
+        title: "M!LK - イイじゃん (Official MV)",
+        shortLabel: "イイじゃん (MV)",
+        category: "group_mv",
+        categoryName: "グループ代表MV",
+        views: 5046,
+        viewsText: "約5,046万回",
+        releaseDate: "2025年3月4日",
+        highlight: "第76回NHK紅白歌合戦歌唱曲。曲調の劇的な変化が話題となりSNS総再生27億回超を記録した、変幻自在な表現力の象徴。"
+      },
+      {
+        id: "youjoy_mv",
+        title: "M!LK - You!Joy!Parade! (MV)",
+        shortLabel: "You!Joy!Parade!",
+        category: "group_mv",
+        categoryName: "グループ代表MV",
+        views: 4958,
+        viewsText: "約4,958万回",
+        releaseDate: "2026年公開",
+        highlight: "グループの多幸感とパフォーマンスの完成度が詰まった人気ミュージックビデオ。"
+      },
+      {
+        id: "thats_dance",
+        title: "M!LK - ザッツ！超常 (Dance Performance)",
+        shortLabel: "ザッツ！超常 (Dance)",
+        category: "dance_live",
+        categoryName: "ダンス映像",
+        views: 3549,
+        viewsText: "約3,549万回",
+        releaseDate: "2026年公開",
+        highlight: "高いダンススキルとフォーメーションの美しさを堪能できるダンスパフォーマンス映像。"
+      },
+      {
+        id: "idolpower_pv",
+        title: "M!LK - アイドルパワー (PV)",
+        shortLabel: "アイドルパワー (PV)",
+        category: "group_mv",
+        categoryName: "グループ代表PV",
+        views: 3328,
+        viewsText: "約3,328万回",
+        releaseDate: "2026年公開",
+        highlight: "王道アイドルソングを全力でパフォーマンスする魅力が詰まったプロモーションビデオ。"
+      },
+      {
+        id: "sukisugite_live",
+        title: "M!LK - 好きすぎて滅！(SMILE POP! ライブ版)",
+        shortLabel: "好きすぎて滅！(ライブ版)",
+        category: "dance_live",
+        categoryName: "ライブ映像",
+        views: 2985,
+        viewsText: "約2,985万回",
+        releaseDate: "2026年2月14日",
+        highlight: "MVをきっかけにこのライブ映像を観て、生歌とダンスの上手さに衝撃を受け吉田推しになる「定番沼落ちルート」の筆頭。"
+      },
+      {
+        id: "tsumi_unit",
+        title: "M!LK - 罪と罰と雨とキス (佐野勇斗＆吉田仁人)",
+        shortLabel: "罪と罰と雨とキス (ユニット)",
+        category: "solo_unit",
+        categoryName: "ユニット曲MV",
+        views: 2050,
+        viewsText: "約2,050万回",
+        releaseDate: "2026年8月3日",
+        highlight: "佐野勇斗さんとの人気ユニット曲。公式でも1,000万回突破が祝われ、TikTokダンス動画も大きく拡散された。"
+      },
+      {
+        id: "sukisugite_dance",
+        title: "M!LK - 好きすぎて滅！(Dance Performance)",
+        shortLabel: "好きすぎて滅！(Dance)",
+        category: "dance_live",
+        categoryName: "ダンス映像",
+        views: 2041,
+        viewsText: "約2,041万回",
+        releaseDate: "2025年11月7日",
+        highlight: "定点に近い視点で、吉田さんのキレと強固な体幹の安定感をじっくり確認できる人気ダンス動画。"
+      },
+      {
+        id: "kissplan_dance",
+        title: "M!LK - Kiss Plan (Dance Practice)",
+        shortLabel: "Kiss Plan (Dance)",
+        category: "dance_live",
+        categoryName: "ダンスプラクティス",
+        views: 790,
+        viewsText: "約790万回",
+        releaseDate: "2024年1月発売曲",
+        highlight: "大人の色気を打ち出した楽曲。ジャズダンスを基礎にした滑らかで艶やかな吉田さんのダンススキルが際立つ名作。"
+      },
+      {
+        id: "ainokatachi_solo",
+        title: "吉田仁人 - 愛の形 (Official MV)",
+        shortLabel: "愛の形 (吉田仁人ソロ)",
+        category: "solo_unit",
+        categoryName: "ソロ曲MV",
+        views: 340,
+        viewsText: "約340万回（公開約3週後）",
+        releaseDate: "2026年11月9日",
+        highlight: "初主演ドラマ主題歌。初週8,723DLでランキング3位初登場。凛とした表情での熱唱がグループとは違う魅力を放つ。"
+      },
+      {
+        id: "tokyo_solo",
+        title: "吉田仁人 - 東京 (Topic配信音源等)",
+        shortLabel: "東京 (2ndソロEP)",
+        category: "solo_unit",
+        categoryName: "ソロ曲",
+        views: 71,
+        viewsText: "約71万回（公開5ヶ月時点）",
+        releaseDate: "2026年6月8日リリース",
+        highlight: "自身初のパッケージ作品となる2ndソロEP表題曲（MVも公開）。シンガーソングライターとしての世界観を堪能できる。"
+      }
+    ];
+
+    const favoriteVideosData = [
+      {
+        id: "fav1",
+        title: "『チラチLOVE』ライブ映像・関連ショート動画",
+        category: "performance",
+        categoryLabel: "ダンス・色気",
+        media: "ライブ映像（SMILE POP! 等）／ショート",
+        record: "ツアー関連動画で高評価・言及多数",
+        reason: "「吉田仁人のためといっても過言ではない激メロ楽曲」と評され、セリフ「俺が好きなんでしょ？」や大人びた表情管理で新規ファンを量産する決定打。"
+      },
+      {
+        id: "fav2",
+        title: "『Kiss Plan』Solo Dance (Jinto ver.)／『テレパシー』チッケム",
+        category: "performance",
+        categoryLabel: "ダンス・色気",
+        media: "個人フォーカス・ショート動画",
+        record: "ダンス分析ファンから絶大な支持",
+        reason: "ジャズダンスを基礎にした滑らかな動き、余分な間のないキレ、緻密な表情管理を1人分に集中して鑑賞できる推しカメラ映像。"
+      },
+      {
+        id: "fav3",
+        title: "『【歌ってみた】back number / ハッピーエンド』",
+        category: "vocal",
+        categoryLabel: "歌唱・カバー",
+        media: "M!LK公式YouTube ソロカバー",
+        record: "歌唱力評価の定番コンテンツ",
+        reason: "M!LKの賑やかでキャッチーな楽曲とは一線を画す、優しく切ない歌声と繊細な息遣い、高い表現力をじっくり堪能できるカバー動画。"
+      },
+      {
+        id: "fav4",
+        title: "『吉田仁人の歴史！ダンス少年はなぜ「吉田」になってしまったのか』",
+        category: "variety",
+        categoryLabel: "人柄・YouTube企画",
+        media: "公式YouTube 年表企画",
+        record: "オリコンニュースでも記事化",
+        reason: "4歳からのダンス歴や少年期のエピソードを辿る企画。「まず人となりと背景を知って深くファンになった」と挙げる声が多い入門編。"
+      },
+      {
+        id: "fav5",
+        title: "『どっきどき？！回転寿司（編集：吉田）』／『ナイトルーティン』",
+        category: "variety",
+        categoryLabel: "人柄・YouTube企画",
+        media: "公式YouTube バラエティ・本人編集",
+        record: "メンバー編集企画の代表作",
+        reason: "吉田さん自身が企画立案から動画編集まで担当したテロップ・構成のセンスや、メンバー同士の掛け合いに見せる鋭いツッコミが楽しめる。"
+      },
+      {
+        id: "fav6",
+        title: "『M!LK 吉田仁人のレコメン！』切り抜き動画（「男ハガキ祭り」等）",
+        category: "radio_sns",
+        categoryLabel: "ラジオ・コンビ",
+        media: "YouTubeラジオ切り抜き（2026年放送回等）",
+        record: "6.9万〜11.1万回規模の再生を記録",
+        reason: "非公式の切り抜き動画ながら高い再生数を記録。毒舌と気遣いが同居する軽妙なトーク力とリスナーとの掛け合いを手軽に体感できる。"
+      },
+      {
+        id: "fav7",
+        title: "塩﨑太智との「塩レモン」動画／「罪と罰と雨とキス」TikTok",
+        category: "radio_sns",
+        categoryLabel: "ラジオ・コンビ",
+        media: "TikTok公式・ファン人気動画",
+        record: "コンビ愛・ダンスコラボで拡散",
+        reason: "初期メンバー同士の気心知れたリラックスした素顔や、佐野勇斗さん・メンバー全員とのダンスコラボなど、仲の良さとギャップが伝わる。"
+      }
+    ];
+
+    const routesData = {
+      viral: {
+        title: "SNSのバズ曲（『好きすぎて滅！』『イイじゃん』）から気になったあなたへ",
+        desc: "キャッチーな楽曲の奥にある「生パフォーマンスの圧倒的な実力」と「素顔のギャップ」に触れる王道ルートです。",
+        steps: [
+          { step: "STEP 1", name: "M!LK - 好きすぎて滅！(SMILE POP! ライブ版)", detail: "MVとの違いを体感！激しいダンスの中でも一切ブレない生歌と高音ハモリの職人技に注目。" },
+          { step: "STEP 2", name: "『チラチLOVE』ライブ映像 または『Kiss Plan』Solo Dance", detail: "バズ曲のポップな印象から一転、大人の色気と緻密な表情管理で一気に心を掴まれる決定打。" },
+          { step: "STEP 3", name: "『M!LK 吉田仁人のレコメン！』関連動画＆『吉田仁人の歴史！』", detail: "クールな見た目からは想像できない論理的で鋭いツッコミと誠実な人柄を知り、完全なファンへ。" }
+        ]
+      },
+      skill: {
+        title: "歌やダンスの実力をじっくり見極めたいあなたへ",
+        desc: "4歳から培ったジャズダンスの基礎と、自己管理に裏打ちされた歌唱表現を堪能するルートです。",
+        steps: [
+          { step: "STEP 1", name: "M!LK - 好きすぎて滅！(Dance Performance Movie)", detail: "定点に近いカメラワークで、余分な“間”がなくスパッと止まる体幹のキレを確認。" },
+          { step: "STEP 2", name: "M!LK - Kiss Plan (Dance Practice) ＆ Solo Dance", detail: "指先まで神経の行き届いた滑らかなジャズダンスの真骨頂を堪能。" },
+          { step: "STEP 3", name: "『【歌ってみた】back number / ハッピーエンド』", detail: "歌詞の意味を咀嚼して歌い上げる繊細な息遣いと感情表現で、ボーカリストとしての実力を実感。" }
+        ]
+      },
+      talk: {
+        title: "トークの面白さ・人間性から知りたいあなたへ",
+        desc: "「アイドルらしくない」語彙力と愛ある毒舌、そしてクリエイター気質な一面から入るルートです。",
+        steps: [
+          { step: "STEP 1", name: "『M!LK 吉田仁人のレコメン！』切り抜き（「男ハガキ祭り」等）", detail: "深夜ラジオ特有の軽妙なトークと、小学生から60代まで惹きつける誠実な語り口を体感。" },
+          { step: "STEP 2", name: "『どっきどき？！回転寿司（編集：吉田）』", detail: "自ら企画・編集まで手がけるセンスと、メンバーへの鋭いツッコミ＆優しい面倒見の良さを鑑賞。" },
+          { step: "STEP 3", name: "M!LK - 好きすぎて滅！(SMILE POP! ライブ版)", detail: "面白いお兄さんから一転、ステージ上で圧倒的なプロとして輝くギャップに驚く仕上げの1本。" }
+        ]
+      },
+      actor: {
+        title: "ドラマ・俳優姿やソロアーティスト活動に惹かれたあなたへ",
+        desc: "作品の世界観に溶け込む誠実な芝居と、作詞・作曲も手がける音楽家としての世界観を深掘りするルートです。",
+        steps: [
+          { step: "STEP 1", name: "吉田仁人 - 愛の形 (Official Music Video)", detail: "初主演ドラマ『溺愛 ～実は、最強ヒーロー～』主題歌。凛とした表情での熱唱を堪能。" },
+          { step: "STEP 2", name: "吉田仁人 - 東京（2ndソロEP表題曲）", detail: "作詞・作曲・ギター演奏もこなすシンガーソングライターとしての繊細な音楽世界に触れる。" },
+          { step: "STEP 3", name: "M!LK - 罪と罰と雨とキス (佐野勇斗＆吉田仁人)", detail: "表現者としてのストーリー性と、グループでの華やかなパフォーマンスを味わう。" }
+        ]
+      }
+    };
+
+    let activeReasonIndex = 0;
+    let activeChartCategory = "all";
+    let selectedVideoId = "sukisugite_mv";
+    let activeFavCategory = "all";
+    let favSearchQuery = "";
+    let bookmarkedIds = new Set(["fav1", "fav3"]);
+    let radarChartInstance = null;
+    let barChartInstance = null;
+
+    function wrapJapaneseLabel(str, maxChars = 16) {
+      if (str.length <= maxChars) return str;
+      const lines = [];
+      for (let i = 0; i < str.length; i += maxChars) {
+        lines.push(str.slice(i, i + maxChars));
+      }
+      return lines;
+    }
+
+    function renderReasonTabs() {
+      const container = document.getElementById("reason-tabs");
+      container.innerHTML = reasonsData.map((item, idx) => {
+        const isActive = idx === activeReasonIndex;
+        return `<button data-idx="${idx}" class="reason-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border transition ${isActive ? 'tab-active shadow-sm' : 'bg-[#FAF8F5] text-stone-700 border-stone-200 hover:bg-amber-50'}">${item.shortTitle}</button>`;
+      }).join("");
+
+      container.querySelectorAll(".reason-tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeReasonIndex = Number(btn.dataset.idx);
+          updateReasonsSection();
+        });
+      });
+    }
+
+    function renderReasonDetail() {
+      const data = reasonsData[activeReasonIndex];
+      const container = document.getElementById("reason-detail-card");
+      container.innerHTML = `
+        <div>
+          <div class="inline-block px-2.5 py-0.5 rounded bg-amber-100 text-amber-900 text-xs font-bold mb-2">支持理由 ${activeReasonIndex + 1} / 5</div>
+          <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 leading-snug">${data.title}</h3>
+          <p class="text-xs sm:text-sm font-semibold text-amber-700 mt-1">${data.tagline}</p>
+          <p class="text-xs sm:text-sm text-stone-600 leading-relaxed mt-3">${data.summary}</p>
+          <ul class="mt-4 space-y-2">
+            ${data.highlights.map(h => `
+              <li class="flex items-start gap-2 text-xs sm:text-sm text-slate-800">
+                <span class="text-amber-600 font-bold mt-0.5">▸</span>
+                <span>${h}</span>
+              </li>
+            `).join("")}
+          </ul>
+        </div>
+        <div class="mt-5 pt-3 border-t border-stone-200/80 flex items-center justify-between gap-2">
+          <div class="text-xs italic text-stone-600">${data.quote}</div>
+          <div class="flex gap-1.5 flex-shrink-0">
+            <button id="prev-reason-btn" class="px-2.5 py-1 rounded bg-white border border-stone-300 text-xs font-semibold hover:bg-stone-100">← 前へ</button>
+            <button id="next-reason-btn" class="px-2.5 py-1 rounded bg-white border border-stone-300 text-xs font-semibold hover:bg-stone-100">次へ →</button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("prev-reason-btn").addEventListener("click", () => {
+        activeReasonIndex = (activeReasonIndex - 1 + reasonsData.length) % reasonsData.length;
+        updateReasonsSection();
+      });
+      document.getElementById("next-reason-btn").addEventListener("click", () => {
+        activeReasonIndex = (activeReasonIndex + 1) % reasonsData.length;
+        updateReasonsSection();
+      });
+    }
+
+    function initRadarChart() {
+      const ctx = document.getElementById("reasonsRadarChart").getContext("2d");
+      radarChartInstance = new Chart(ctx, {
+        type: "radar",
+        data: {
+          labels: reasonsData.map(r => wrapJapaneseLabel(r.shortTitle, 10)),
+          datasets: [{
+            label: "ファン支持インパクト指標",
+            data: reasonsData.map(r => r.score),
+            backgroundColor: "rgba(217, 119, 6, 0.22)",
+            borderColor: "#D97706",
+            borderWidth: 2.5,
+            pointBackgroundColor: reasonsData.map((_, i) => i === activeReasonIndex ? "#1E293B" : "#D97706"),
+            pointBorderColor: "#FFFFFF",
+            pointRadius: reasonsData.map((_, i) => i === activeReasonIndex ? 7 : 4.5),
+            pointHoverRadius: 8
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          onClick: (_, elements) => {
+            if (elements && elements.length > 0) {
+              activeReasonIndex = elements[0].index;
+              updateReasonsSection();
+            }
+          },
+          scales: {
+            r: {
+              min: 70,
+              max: 100,
+              ticks: { display: false, stepSize: 10 },
+              grid: { color: "#E7E5E4" },
+              angleLines: { color: "#E7E5E4" },
+              pointLabels: {
+                color: "#1E293B",
+                font: { size: 11, weight: "bold" }
+              }
+            }
+          },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: (context) => `評価指数: ${context.raw} / 100（クリックで詳細表示）`
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function updateReasonsSection() {
+      renderReasonTabs();
+      renderReasonDetail();
+      if (radarChartInstance) {
+        radarChartInstance.data.datasets[0].pointBackgroundColor = reasonsData.map((_, i) => i === activeReasonIndex ? "#1E293B" : "#D97706");
+        radarChartInstance.data.datasets[0].pointRadius = reasonsData.map((_, i) => i === activeReasonIndex ? 7 : 4.5);
+        radarChartInstance.update();
+      }
+    }
+
+    function getFilteredVideos() {
+      if (activeChartCategory === "all") return videosData;
+      return videosData.filter(v => v.category === activeChartCategory);
+    }
+
+    function renderSelectedVideoInspector() {
+      const video = videosData.find(v => v.id === selectedVideoId) || videosData[0];
+      const container = document.getElementById("selected-video-inspector");
+      container.innerHTML = `
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <span class="px-2.5 py-0.5 rounded-full bg-amber-600 text-white text-xs font-bold">${video.categoryName}</span>
+          <span class="text-xs text-stone-500">公開: ${video.releaseDate}</span>
+        </div>
+        <h3 class="text-base font-extrabold text-slate-900 leading-snug">${video.title}</h3>
+        <div class="mt-2 text-xl font-black text-amber-700">${video.viewsText}</div>
+        <p class="mt-3 text-xs sm:text-sm text-stone-700 leading-relaxed bg-white/80 p-3 rounded-lg border border-amber-200/70">
+          ${video.highlight}
+        </p>
+      `;
+    }
+
+    function renderVideoQuickList(filtered) {
+      const listEl = document.getElementById("video-quick-list");
+      listEl.innerHTML = filtered.map(v => {
+        const isSelected = v.id === selectedVideoId;
+        return `
+          <li>
+            <button data-vid="${v.id}" class="quick-vid-btn w-full text-left px-2.5 py-1.5 rounded-lg flex items-center justify-between gap-2 transition ${isSelected ? 'bg-amber-600 text-white font-bold' : 'hover:bg-stone-200/70 text-stone-700'}">
+              <span class="truncate">${v.shortLabel}</span>
+              <span class="flex-shrink-0 font-mono text-[11px] ${isSelected ? 'text-amber-100' : 'text-stone-500'}">${v.views.toLocaleString()}万</span>
+            </button>
+          </li>
+        `;
+      }).join("");
+
+      listEl.querySelectorAll(".quick-vid-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          selectedVideoId = btn.dataset.vid;
+          updateVideosSection();
+        });
+      });
+    }
+
+    function initVideosBarChart() {
+      const ctx = document.getElementById("videosBarChart").getContext("2d");
+      const filtered = getFilteredVideos();
+      barChartInstance = new Chart(ctx, {
+        type: "bar",
+        data: {
+          labels: filtered.map(v => wrapJapaneseLabel(v.shortLabel, 16)),
+          datasets: [{
+            label: "再生回数（万回）",
+            data: filtered.map(v => v.views),
+            backgroundColor: filtered.map(v => v.id === selectedVideoId ? "#1E293B" : "#D97706"),
+            borderRadius: 6,
+            barPercentage: 0.72
+          }]
+        },
+        options: {
+          indexAxis: "y",
+          responsive: true,
+          maintainAspectRatio: false,
+          onClick: (_, elements) => {
+            if (elements && elements.length > 0) {
+              const currentFiltered = getFilteredVideos();
+              selectedVideoId = currentFiltered[elements[0].index].id;
+              updateVideosSection();
+            }
+          },
+          scales: {
+            x: {
+              beginAtZero: true,
+              grid: { color: "#E7E5E4" },
+              ticks: {
+                color: "#57534E",
+                font: { size: 11 },
+                callback: (val) => `${val.toLocaleString()}万`
+              }
+            },
+            y: {
+              grid: { display: false },
+              ticks: {
+                color: "#1E293B",
+                font: { size: 11, weight: "bold" }
+              }
+            }
+          },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                title: (items) => {
+                  const idx = items[0].dataIndex;
+                  return getFilteredVideos()[idx].title;
+                },
+                label: (context) => {
+                  const idx = context.dataIndex;
+                  return `再生数: ${getFilteredVideos()[idx].viewsText}（クリックで詳細）`;
+                }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function updateVideosSection() {
+      const filtered = getFilteredVideos();
+      if (!filtered.some(v => v.id === selectedVideoId) && filtered.length > 0) {
+        selectedVideoId = filtered[0].id;
+      }
+      renderSelectedVideoInspector();
+      renderVideoQuickList(filtered);
+
+      if (barChartInstance) {
+        barChartInstance.data.labels = filtered.map(v => wrapJapaneseLabel(v.shortLabel, 16));
+        barChartInstance.data.datasets[0].data = filtered.map(v => v.views);
+        barChartInstance.data.datasets[0].backgroundColor = filtered.map(v => v.id === selectedVideoId ? "#1E293B" : "#D97706");
+        barChartInstance.update();
+      }
+    }
+
+    function setupVideoFilterButtons() {
+      document.querySelectorAll(".chart-filter-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".chart-filter-btn").forEach(b => {
+            b.classList.remove("pill-active");
+            b.classList.add("bg-stone-100", "text-stone-700");
+          });
+          btn.classList.add("pill-active");
+          btn.classList.remove("bg-stone-100", "text-stone-700");
+          activeChartCategory = btn.dataset.cat;
+          updateVideosSection();
+        });
+      });
+    }
+
+    function renderFavoriteCards() {
+      const grid = document.getElementById("fav-cards-grid");
+      document.getElementById("bookmark-count").textContent = bookmarkedIds.size;
+
+      const filtered = favoriteVideosData.filter(item => {
+        const matchesCat =
+          activeFavCategory === "all" ||
+          (activeFavCategory === "bookmarked" && bookmarkedIds.has(item.id)) ||
+          item.category === activeFavCategory;
+        const q = favSearchQuery.trim().toLowerCase();
+        const matchesQuery =
+          !q ||
+          item.title.toLowerCase().includes(q) ||
+          item.reason.toLowerCase().includes(q) ||
+          item.media.toLowerCase().includes(q);
+        return matchesCat && matchesQuery;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-10 text-stone-500 text-sm bg-[#FAF8F5] rounded-xl border border-dashed border-stone-300">条件に一致する動画が見つかりませんでした。フィルタや検索語を変更してお試しください。</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => {
+        const isBookmarked = bookmarkedIds.has(item.id);
+        return `
+          <div class="bg-[#FAF8F5] rounded-xl p-5 border ${isBookmarked ? 'border-amber-400 ring-1 ring-amber-300' : 'border-stone-200/80'} flex flex-col justify-between transition hover:shadow-sm">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="px-2.5 py-0.5 rounded-md bg-white border border-stone-200 text-stone-700 text-xs font-semibold">${item.categoryLabel}</span>
+                <button data-favid="${item.id}" class="bookmark-toggle-btn px-2.5 py-1 rounded-full text-xs font-bold transition ${isBookmarked ? 'bg-amber-500 text-white' : 'bg-white text-stone-600 border border-stone-200 hover:bg-amber-50'}">
+                  ${isBookmarked ? '★ マイリスト済' : '☆ 気になる'}
+                </button>
+              </div>
+              <h3 class="font-extrabold text-sm sm:text-base text-slate-900 leading-snug mb-2">${item.title}</h3>
+              <div class="text-xs text-stone-500 mb-3 space-y-0.5">
+                <div><span class="font-semibold text-stone-700">媒体：</span>${item.media}</div>
+                <div><span class="font-semibold text-stone-700">実績：</span>${item.record}</div>
+              </div>
+              <p class="text-xs sm:text-sm text-stone-700 leading-relaxed bg-white p-3 rounded-lg border border-stone-200/70">
+                ${item.reason}
+              </p>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      grid.querySelectorAll(".bookmark-toggle-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.favid;
+          if (bookmarkedIds.has(id)) {
+            bookmarkedIds.delete(id);
+          } else {
+            bookmarkedIds.add(id);
+          }
+          renderFavoriteCards();
+        });
+      });
+    }
+
+    function setupFavoriteControls() {
+      document.querySelectorAll(".fav-cat-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".fav-cat-btn").forEach(b => {
+            b.classList.remove("pill-active");
+            if (b.dataset.favcat !== "bookmarked") {
+              b.classList.add("bg-white", "text-stone-700");
+            }
+          });
+          btn.classList.add("pill-active");
+          btn.classList.remove("bg-white", "text-stone-700");
+          activeFavCategory = btn.dataset.favcat;
+          renderFavoriteCards();
+        });
+      });
+
+      document.getElementById("fav-search-input").addEventListener("input", (e) => {
+        favSearchQuery = e.target.value;
+        renderFavoriteCards();
+      });
+    }
+
+    function renderRouteResult(routeKey) {
+      const route = routesData[routeKey];
+      const container = document.getElementById("route-result-container");
+      container.innerHTML = `
+        <div class="mb-5">
+          <h3 class="text-base sm:text-lg font-bold text-amber-400">${route.title}</h3>
+          <p class="text-xs sm:text-sm text-stone-300 mt-1">${route.desc}</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          ${route.steps.map(s => `
+            <div class="bg-slate-900/90 p-4 rounded-xl border border-slate-700/80">
+              <div class="inline-block px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 text-xs font-extrabold mb-2">${s.step}</div>
+              <div class="font-bold text-sm text-white mb-1.5">${s.name}</div>
+              <p class="text-xs text-stone-300 leading-relaxed">${s.detail}</p>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function setupRouteSelectors() {
+      const buttons = document.querySelectorAll(".route-btn");
+      buttons.forEach(btn => {
+        btn.addEventListener("click", () => {
+          buttons.forEach(b => {
+            b.classList.remove("bg-amber-500", "text-slate-950", "font-bold", "border-amber-400");
+            b.classList.add("bg-slate-800", "text-stone-200", "border-transparent");
+          });
+          btn.classList.add("bg-amber-500", "text-slate-950", "font-bold", "border-amber-400");
+          btn.classList.remove("bg-slate-800", "text-stone-200", "border-transparent");
+          renderRouteResult(btn.dataset.route);
+        });
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      renderReasonTabs();
+      renderReasonDetail();
+      initRadarChart();
+
+      renderSelectedVideoInspector();
+      renderVideoQuickList(getFilteredVideos());
+      initVideosBarChart();
+      setupVideoFilterButtons();
+
+      renderFavoriteCards();
+      setupFavoriteControls();
+
+      renderRouteResult("viral");
+      setupRouteSelectors();
+    });
+  </script>
+</body>
+</html>
