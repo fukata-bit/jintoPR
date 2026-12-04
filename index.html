@@ -54,8 +54,8 @@
 <body class="antialiased selection:bg-amber-200 selection:text-slate-900">
 
 <!-- Chosen Palette: Warm Ivory & Mellow Amber (温かみのあるアイボリー背景 #FAF8F5 に、吉田仁人さんのイメージカラーを上品に調和させたアンバーゴールド #D97706 と落ち着いたチャコールグレー #1E293B を組み合わせたミニマル配色) -->
-<!-- Application Structure Plan: レポートの網羅的な定性・定量データをユーザーが能動的に探索できるよう、①エグゼクティブサマリー＆主要指標（全体像の把握）、②支持される5つの理由インタラクティブ分析（レーダーチャートと連動した詳細インサイト切り替え）、③公式MV・動画再生数データダッシュボード（カテゴリ絞り込み可能な横棒グラフ＋詳細インスペクター）、④ファン推し「沼落ち」定番コンテンツ＆マイ視聴リスト（ジャンル絞り込み・キーワード検索・ブックマーク機能）、⑤パーソナライズ鑑賞ルート診断（興味の入り口に応じた3ステップ推奨動画ガイド）の5セクション構成を採用。単なる文章の羅列ではなく、データ比較とエピソード探索をシームレスに行き来できる情報設計とした。 -->
-<!-- Visualization & Content Choices: 1) 支持理由の多面性 -> 目的: 5つの魅力のバランスを直感的に把握 -> 表現: Chart.js レーダーチャート ＋ インタラクティブ詳細パネル -> 操作: 項目クリックでエピソードや発言を深掘り -> 理由: パフォーマンスとトーク力等のギャップを視覚化するため（Canvas使用・SVG不使用）。 2) 公式動画再生回数（2026/12/1時点集計） -> 目的: 1.5億回超の代表曲からソロ曲までの規模比較 -> 表現: Chart.js 水平棒グラフ ＋ 詳細ビュー -> 操作: カテゴリ切替とバー選択で注目ポイントを連動表示 -> 理由: 長い日本語曲名の視認性を確保しつつ定量比較するため（16文字折り返しロジック実装・SVG不使用）。 3) 沼落ち定番動画群 -> 目的: 再生数以外の定性的魅力の整理 -> 表現: フィルタリング可能なカードグリッド ＋ マイリスト機能 -> 操作: ジャンル・検索・お気に入り登録 -> 理由: ユーザーが次に観るべき動画を自分でキュレーションできるようにするため。 -->
+<!-- Application Structure Plan: レポートの網羅的な定性・定量データをユーザーが能動的に探索できるよう、①エグゼクティブサマリー＆主要指標（全体像の把握）、②支持される5つの理由インタラクティブ分析（レーダーチャートと連動した詳細インサイト切り替え）、③公式MV・動画再生数データダッシュボード（カテゴリ絞り込み可能な横棒グラフ＋YouTubeリンク付き詳細インスペクター）、④ファン推し「沼落ち」定番コンテンツ＆マイ視聴リスト（直接リンク・YouTube検索リンク・ジャンル絞り込み・ブックマーク機能）、⑤パーソナライズ鑑賞ルート診断（各ステップに視聴リンクを備えた3ステップ推奨動画ガイド）の5セクション構成を採用。 -->
+<!-- Visualization & Content Choices: 1) 支持理由の多面性 -> 目的: 5つの魅力のバランスを直感的に把握 -> 表現: Chart.js レーダーチャート ＋ インタラクティブ詳細パネル -> 操作: 項目クリックでエピソードや発言を深掘り -> 理由: パフォーマンスとトーク力等のギャップを視覚化するため（Canvas使用・SVG不使用）。 2) 公式動画再生回数（2026/12/1時点集計） -> 目的: 1.5億回超の代表曲からソロ曲までの規模比較と即時視聴導線 -> 表現: Chart.js 水平棒グラフ ＋ リンク付き詳細ビュー -> 操作: カテゴリ切替とバー選択で注目ポイント＆YouTubeリンクを連動表示 -> 理由: 長い日本語曲名の視認性を確保しつつ定量比較と視聴体験を繋ぐため（16文字折り返しロジック実装・SVG不使用）。 3) 沼落ち定番動画群 -> 目的: 再生数以外の定性的魅力の整理と直接視聴導線 -> 表現: リンクボタン付きカードグリッド ＋ マイリスト機能 -> 操作: ジャンル・検索・お気に入り登録・YouTube視聴リンク起動 -> 理由: ユーザーが気になった動画をその場で視聴・キュレーションできるようにするため。 -->
 <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
 
   <header class="sticky top-0 z-40 bg-[#FAF8F5]/95 backdrop-blur border-b border-stone-200">
@@ -177,7 +177,7 @@
             <span class="text-xs font-bold tracking-wider text-amber-700 uppercase">QUANTITATIVE DATA</span>
             <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">主要な公式MV・パフォーマンス動画の再生回数</h2>
             <p class="text-stone-600 text-sm sm:text-base leading-relaxed mt-2">
-              YouTubeデータ集計サイト（2026年12月1日時点）等の実績をもとに、吉田仁人さんのパフォーマンスやソロ・ユニット活動が確認できる主要動画の再生数を比較します。カテゴリボタンで表示対象を絞り込めるほか、グラフのバーや下のリスト項目をクリックすると各動画の見どころが詳しく表示されます。
+              YouTubeデータ集計サイト（2026年12月1日時点）等の実績をもとに、吉田仁人さんのパフォーマンスやソロ・ユニット活動が確認できる主要動画の再生数を比較します。カテゴリボタンで絞り込めるほか、グラフのバーやリストをクリックすると見どころとYouTube視聴リンクが表示されます。
             </p>
           </div>
         </div>
@@ -218,7 +218,7 @@
           <span class="text-xs font-bold tracking-wider text-amber-700 uppercase">FAN CURATED CONTENT</span>
           <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">ファン推しの「沼落ち」定番パフォーマンス・企画・ラジオ動画</h2>
           <p class="text-stone-600 text-sm sm:text-base leading-relaxed mt-2">
-            再生回数ランキングだけでは測れない、ファンのブログやQ&Aで「吉田仁人にハマる決定打」として繰り返し挙げられる定番コンテンツをまとめました。ジャンル絞り込みやキーワード検索で興味のある動画を探し、「★気になる」ボタンで自分だけの視聴チェックリストを作成できます。
+            再生回数ランキングだけでは測れない、ファンのブログやQ&Aで「吉田仁人にハマる決定打」として繰り返し挙げられる定番コンテンツです。各カードの「YouTubeで観る」ボタンからそのまま動画を視聴できるほか、「★気になる」ボタンで自分だけの視聴リストを作成できます。
           </p>
         </div>
 
@@ -251,7 +251,7 @@
           <span class="text-xs font-bold tracking-wider text-amber-400 uppercase">INTERACTIVE DISCOVERY GUIDE</span>
           <h2 class="text-xl sm:text-2xl font-extrabold mt-1">あなたにおすすめの「吉田仁人」鑑賞ルート診断</h2>
           <p class="text-stone-300 text-sm sm:text-base leading-relaxed mt-2">
-            吉田仁人さんの多面的な魅力を最も効率よく体感できるよう、あなたの今の関心に近い入り口を選んでください。レポートの分析に基づいた最適な3ステップ鑑賞ルートを提示します。
+            吉田仁人さんの多面的な魅力を最も効率よく体感できるよう、あなたの今の関心に近い入り口を選んでください。各ステップに付属のリンクからそのままYouTubeを開いて鑑賞できます。
           </p>
         </div>
 
@@ -376,6 +376,8 @@
         views: 15072,
         viewsText: "約1億5,072万回",
         releaseDate: "2025年10月27日",
+        url: "https://www.youtube.com/results?search_query=M%21LK+%E5%A5%BD%E3%81%8D%E3%81%99%E3%81%8E%E3%81%A6%E6%BB%85%EF%BC%81+Official+MV",
+        isDirect: false,
         highlight: "SNS総再生30億回超・第68回日本レコード大賞表彰式登壇の受賞曲。新規ファン流入の最大窓口として圧倒的な拡散力を記録。"
       },
       {
@@ -387,6 +389,8 @@
         views: 10291,
         viewsText: "約1億291万回",
         releaseDate: "2026年2月18日",
+        url: "https://www.youtube.com/results?search_query=M%21LK+%E7%88%86%E8%A3%82%E6%84%9B%E3%81%97%E3%81%A6%E3%82%8B+Official+MV",
+        isDirect: false,
         highlight: "1億回再生を突破した2026年の大ヒット両A面シングル曲。中毒性の高い楽曲の中で、吉田さんの安定感抜群の歌声が光る。"
       },
       {
@@ -398,6 +402,8 @@
         views: 5324,
         viewsText: "約5,324万回",
         releaseDate: "2026年公開",
+        url: "https://www.youtube.com/results?search_query=M%21LK+%E6%99%82%E7%A9%BA%E8%B6%85%E3%81%88%E3%81%A6%E3%83%A6%E3%83%8B%E3%83%90%E3%83%BC%E3%82%B9+MV",
+        isDirect: false,
         highlight: "2026年公開のスケール感ある人気MV（Dance Practice版も約370万回再生を記録）。"
       },
       {
@@ -409,6 +415,8 @@
         views: 5046,
         viewsText: "約5,046万回",
         releaseDate: "2025年3月4日",
+        url: "https://www.youtube.com/results?search_query=M%21LK+%E3%82%A4%E3%82%A4%E3%81%98%E3%82%83%E3%82%93+Official+MV",
+        isDirect: false,
         highlight: "第76回NHK紅白歌合戦歌唱曲。曲調の劇的な変化が話題となりSNS総再生27億回超を記録した、変幻自在な表現力の象徴。"
       },
       {
@@ -420,6 +428,8 @@
         views: 4958,
         viewsText: "約4,958万回",
         releaseDate: "2026年公開",
+        url: "https://www.youtube.com/results?search_query=M%21LK+You%21Joy%21Parade%21+MV",
+        isDirect: false,
         highlight: "グループの多幸感とパフォーマンスの完成度が詰まった人気ミュージックビデオ。"
       },
       {
@@ -431,6 +441,8 @@
         views: 3549,
         viewsText: "約3,549万回",
         releaseDate: "2026年公開",
+        url: "https://www.youtube.com/results?search_query=M%21LK+%E3%82%B6%E3%83%83%E3%83%84%EF%BC%81%E8%B6%85%E5%B8%B8+Dance",
+        isDirect: false,
         highlight: "高いダンススキルとフォーメーションの美しさを堪能できるダンスパフォーマンス映像。"
       },
       {
@@ -442,6 +454,8 @@
         views: 3328,
         viewsText: "約3,328万回",
         releaseDate: "2026年公開",
+        url: "https://www.youtube.com/results?search_query=M%21LK+%E3%82%A2%E3%82%A4%E3%83%89%E3%83%AB%E3%83%91%E3%83%AF%E3%83%BC+PV",
+        isDirect: false,
         highlight: "王道アイドルソングを全力でパフォーマンスする魅力が詰まったプロモーションビデオ。"
       },
       {
@@ -453,6 +467,8 @@
         views: 2985,
         viewsText: "約2,985万回",
         releaseDate: "2026年2月14日",
+        url: "https://www.youtube.com/results?search_query=M%21LK+%E5%A5%BD%E3%81%8D%E3%81%99%E3%81%8E%E3%81%A6%E6%BB%85%EF%BC%81+SMILE+POP+%E3%83%A9%E3%82%A4%E3%83%96",
+        isDirect: false,
         highlight: "MVをきっかけにこのライブ映像を観て、生歌とダンスの上手さに衝撃を受け吉田推しになる「定番沼落ちルート」の筆頭。"
       },
       {
@@ -464,6 +480,8 @@
         views: 2050,
         viewsText: "約2,050万回",
         releaseDate: "2026年8月3日",
+        url: "https://www.youtube.com/results?search_query=M%21LK+%E7%BD%AA%E3%81%A8%E7%BD%B0%E3%81%A8%E9%9B%A8%E3%81%A8%E3%82%AD%E3%82%B9",
+        isDirect: false,
         highlight: "佐野勇斗さんとの人気ユニット曲。公式でも1,000万回突破が祝われ、TikTokダンス動画も大きく拡散された。"
       },
       {
@@ -475,6 +493,8 @@
         views: 2041,
         viewsText: "約2,041万回",
         releaseDate: "2025年11月7日",
+        url: "https://www.youtube.com/results?search_query=M%21LK+%E5%A5%BD%E3%81%8D%E3%81%99%E3%81%8E%E3%81%A6%E6%BB%85%EF%BC%81+Dance+Performance",
+        isDirect: false,
         highlight: "定点に近い視点で、吉田さんのキレと強固な体幹の安定感をじっくり確認できる人気ダンス動画。"
       },
       {
@@ -486,6 +506,8 @@
         views: 790,
         viewsText: "約790万回",
         releaseDate: "2024年1月発売曲",
+        url: "https://www.youtube.com/results?search_query=M%21LK+Kiss+Plan+Dance+Practice",
+        isDirect: false,
         highlight: "大人の色気を打ち出した楽曲。ジャズダンスを基礎にした滑らかで艶やかな吉田さんのダンススキルが際立つ名作。"
       },
       {
@@ -497,6 +519,8 @@
         views: 340,
         viewsText: "約340万回（公開約3週後）",
         releaseDate: "2026年11月9日",
+        url: "https://www.youtube.com/results?search_query=%E5%90%89%E7%94%B0%E4%BB%81%E4%BA%BA+%E6%84%9B%E3%81%AE%E5%BD%A2+MV",
+        isDirect: false,
         highlight: "初主演ドラマ主題歌。初週8,723DLでランキング3位初登場。凛とした表情での熱唱がグループとは違う魅力を放つ。"
       },
       {
@@ -508,6 +532,8 @@
         views: 71,
         viewsText: "約71万回（公開5ヶ月時点）",
         releaseDate: "2026年6月8日リリース",
+        url: "https://www.youtube.com/results?search_query=%E5%90%89%E7%94%B0%E4%BB%81%E4%BA%BA+%E6%9D%B1%E4%BA%AC+MV",
+        isDirect: false,
         highlight: "自身初のパッケージ作品となる2ndソロEP表題曲（MVも公開）。シンガーソングライターとしての世界観を堪能できる。"
       }
     ];
@@ -518,17 +544,21 @@
         title: "『チラチLOVE』ライブ映像・関連ショート動画",
         category: "performance",
         categoryLabel: "ダンス・色気",
-        media: "ライブ映像（SMILE POP! 等）／ショート",
+        media: "YouTube公式動画（ライブ映像）",
         record: "ツアー関連動画で高評価・言及多数",
+        url: "https://www.youtube.com/watch?v=Y6kCZTIkQw4",
+        isDirect: true,
         reason: "「吉田仁人のためといっても過言ではない激メロ楽曲」と評され、セリフ「俺が好きなんでしょ？」や大人びた表情管理で新規ファンを量産する決定打。"
       },
       {
         id: "fav2",
-        title: "『Kiss Plan』Solo Dance (Jinto ver.)／『テレパシー』チッケム",
+        title: "『Kiss Plan』Solo Dance (Jinto ver.)",
         category: "performance",
         categoryLabel: "ダンス・色気",
-        media: "個人フォーカス・ショート動画",
+        media: "YouTube Shorts（個人フォーカス）",
         record: "ダンス分析ファンから絶大な支持",
+        url: "https://youtube.com/shorts/y9oXW4FryDA?si=iPbHUA1qmnBo_pJF",
+        isDirect: true,
         reason: "ジャズダンスを基礎にした滑らかな動き、余分な間のないキレ、緻密な表情管理を1人分に集中して鑑賞できる推しカメラ映像。"
       },
       {
@@ -538,6 +568,8 @@
         categoryLabel: "歌唱・カバー",
         media: "M!LK公式YouTube ソロカバー",
         record: "歌唱力評価の定番コンテンツ",
+        url: "https://youtu.be/OSEU4zXOwvM?si=C7ZBNhlnH61MiRV6",
+        isDirect: true,
         reason: "M!LKの賑やかでキャッチーな楽曲とは一線を画す、優しく切ない歌声と繊細な息遣い、高い表現力をじっくり堪能できるカバー動画。"
       },
       {
@@ -547,6 +579,8 @@
         categoryLabel: "人柄・YouTube企画",
         media: "公式YouTube 年表企画",
         record: "オリコンニュースでも記事化",
+        url: "https://www.youtube.com/results?search_query=M%21LK+%E5%90%89%E7%94%B0%E4%BB%81%E4%BA%BA%E3%81%AE%E6%AD%B4%E5%8F%B2",
+        isDirect: false,
         reason: "4歳からのダンス歴や少年期のエピソードを辿る企画。「まず人となりと背景を知って深くファンになった」と挙げる声が多い入門編。"
       },
       {
@@ -556,6 +590,8 @@
         categoryLabel: "人柄・YouTube企画",
         media: "公式YouTube バラエティ・本人編集",
         record: "メンバー編集企画の代表作",
+        url: "https://www.youtube.com/results?search_query=M%21LK+%E5%9B%9E%E8%BB%A2%E5%AF%BF%E5%8F%B8+%E7%B7%A8%E9%9B%86+%E5%90%89%E7%94%B0",
+        isDirect: false,
         reason: "吉田さん自身が企画立案から動画編集まで担当したテロップ・構成のセンスや、メンバー同士の掛け合いに見せる鋭いツッコミが楽しめる。"
       },
       {
@@ -565,15 +601,19 @@
         categoryLabel: "ラジオ・コンビ",
         media: "YouTubeラジオ切り抜き（2026年放送回等）",
         record: "6.9万〜11.1万回規模の再生を記録",
+        url: "https://www.youtube.com/results?search_query=%E5%90%89%E7%94%B0%E4%BB%81%E4%BA%BA+%E3%83%AC%E3%82%B3%E3%83%A1%E3%83%B3+%E5%88%87%E3%82%8A%E6%8A%9C%E3%81%8D",
+        isDirect: false,
         reason: "非公式の切り抜き動画ながら高い再生数を記録。毒舌と気遣いが同居する軽妙なトーク力とリスナーとの掛け合いを手軽に体感できる。"
       },
       {
         id: "fav7",
-        title: "塩﨑太智との「塩レモン」動画／「罪と罰と雨とキス」TikTok",
+        title: "塩﨑太智との「塩レモン」動画／「罪と罰と雨とキス」ダンス動画",
         category: "radio_sns",
         categoryLabel: "ラジオ・コンビ",
-        media: "TikTok公式・ファン人気動画",
+        media: "YouTube Shorts / TikTok公式・ファン人気動画",
         record: "コンビ愛・ダンスコラボで拡散",
+        url: "https://www.youtube.com/results?search_query=M%21LK+%E5%90%89%E7%94%B0%E4%BB%81%E4%BA%BA+%E5%A1%A9%E5%B4%8E%E5%A4%AA%E6%99%BA+%E5%A1%A9%E3%83%AC%E3%83%A2%E3%83%B3",
+        isDirect: false,
         reason: "初期メンバー同士の気心知れたリラックスした素顔や、佐野勇斗さん・メンバー全員とのダンスコラボなど、仲の良さとギャップが伝わる。"
       }
     ];
@@ -583,36 +623,108 @@
         title: "SNSのバズ曲（『好きすぎて滅！』『イイじゃん』）から気になったあなたへ",
         desc: "キャッチーな楽曲の奥にある「生パフォーマンスの圧倒的な実力」と「素顔のギャップ」に触れる王道ルートです。",
         steps: [
-          { step: "STEP 1", name: "M!LK - 好きすぎて滅！(SMILE POP! ライブ版)", detail: "MVとの違いを体感！激しいダンスの中でも一切ブレない生歌と高音ハモリの職人技に注目。" },
-          { step: "STEP 2", name: "『チラチLOVE』ライブ映像 または『Kiss Plan』Solo Dance", detail: "バズ曲のポップな印象から一転、大人の色気と緻密な表情管理で一気に心を掴まれる決定打。" },
-          { step: "STEP 3", name: "『M!LK 吉田仁人のレコメン！』関連動画＆『吉田仁人の歴史！』", detail: "クールな見た目からは想像できない論理的で鋭いツッコミと誠実な人柄を知り、完全なファンへ。" }
+          {
+            step: "STEP 1",
+            name: "M!LK - 好きすぎて滅！(SMILE POP! ライブ版)",
+            detail: "MVとの違いを体感！激しいダンスの中でも一切ブレない生歌と高音ハモリの職人技に注目。",
+            url: "https://www.youtube.com/results?search_query=M%21LK+%E5%A5%BD%E3%81%8D%E3%81%99%E3%81%8E%E3%81%A6%E6%BB%85%EF%BC%81+SMILE+POP+%E3%83%A9%E3%82%A4%E3%83%96",
+            isDirect: false
+          },
+          {
+            step: "STEP 2",
+            name: "『チラチLOVE』ライブ映像（公式動画）",
+            detail: "バズ曲のポップな印象から一転、大人の色気と緻密な表情管理で一気に心を掴まれる決定打。",
+            url: "https://www.youtube.com/watch?v=Y6kCZTIkQw4",
+            isDirect: true
+          },
+          {
+            step: "STEP 3",
+            name: "『M!LK 吉田仁人のレコメン！』関連動画＆『吉田仁人の歴史！』",
+            detail: "クールな見た目からは想像できない論理的で鋭いツッコミと誠実な人柄を知り、完全なファンへ。",
+            url: "https://www.youtube.com/results?search_query=%E5%90%89%E7%94%B0%E4%BB%81%E4%BA%BA+%E3%83%AC%E3%82%B3%E3%83%A1%E3%83%B3",
+            isDirect: false
+          }
         ]
       },
       skill: {
         title: "歌やダンスの実力をじっくり見極めたいあなたへ",
         desc: "4歳から培ったジャズダンスの基礎と、自己管理に裏打ちされた歌唱表現を堪能するルートです。",
         steps: [
-          { step: "STEP 1", name: "M!LK - 好きすぎて滅！(Dance Performance Movie)", detail: "定点に近いカメラワークで、余分な“間”がなくスパッと止まる体幹のキレを確認。" },
-          { step: "STEP 2", name: "M!LK - Kiss Plan (Dance Practice) ＆ Solo Dance", detail: "指先まで神経の行き届いた滑らかなジャズダンスの真骨頂を堪能。" },
-          { step: "STEP 3", name: "『【歌ってみた】back number / ハッピーエンド』", detail: "歌詞の意味を咀嚼して歌い上げる繊細な息遣いと感情表現で、ボーカリストとしての実力を実感。" }
+          {
+            step: "STEP 1",
+            name: "M!LK - 好きすぎて滅！(Dance Performance Movie)",
+            detail: "定点に近いカメラワークで、余分な“間”がなくスパッと止まる体幹のキレを確認。",
+            url: "https://www.youtube.com/results?search_query=M%21LK+%E5%A5%BD%E3%81%8D%E3%81%99%E3%81%8E%E3%81%A6%E6%BB%85%EF%BC%81+Dance+Performance",
+            isDirect: false
+          },
+          {
+            step: "STEP 2",
+            name: "『Kiss Plan』Solo Dance (Jinto ver.)",
+            detail: "指先まで神経の行き届いた滑らかなジャズダンスの真骨頂を1人フォーカスで堪能。",
+            url: "https://youtube.com/shorts/y9oXW4FryDA?si=iPbHUA1qmnBo_pJF",
+            isDirect: true
+          },
+          {
+            step: "STEP 3",
+            name: "『【歌ってみた】back number / ハッピーエンド』",
+            detail: "歌詞の意味を咀嚼して歌い上げる繊細な息遣いと感情表現で、ボーカリストとしての実力を実感。",
+            url: "https://youtu.be/OSEU4zXOwvM?si=C7ZBNhlnH61MiRV6",
+            isDirect: true
+          }
         ]
       },
       talk: {
         title: "トークの面白さ・人間性から知りたいあなたへ",
         desc: "「アイドルらしくない」語彙力と愛ある毒舌、そしてクリエイター気質な一面から入るルートです。",
         steps: [
-          { step: "STEP 1", name: "『M!LK 吉田仁人のレコメン！』切り抜き（「男ハガキ祭り」等）", detail: "深夜ラジオ特有の軽妙なトークと、小学生から60代まで惹きつける誠実な語り口を体感。" },
-          { step: "STEP 2", name: "『どっきどき？！回転寿司（編集：吉田）』", detail: "自ら企画・編集まで手がけるセンスと、メンバーへの鋭いツッコミ＆優しい面倒見の良さを鑑賞。" },
-          { step: "STEP 3", name: "M!LK - 好きすぎて滅！(SMILE POP! ライブ版)", detail: "面白いお兄さんから一転、ステージ上で圧倒的なプロとして輝くギャップに驚く仕上げの1本。" }
+          {
+            step: "STEP 1",
+            name: "『M!LK 吉田仁人のレコメン！』切り抜き（「男ハガキ祭り」等）",
+            detail: "深夜ラジオ特有の軽妙なトークと、小学生から60代まで惹きつける誠実な語り口を体感。",
+            url: "https://www.youtube.com/results?search_query=%E5%90%89%E7%94%B0%E4%BB%81%E4%BA%BA+%E3%83%AC%E3%82%B3%E3%83%A1%E3%83%B3+%E5%88%87%E3%82%8A%E6%8A%9C%E3%81%8D",
+            isDirect: false
+          },
+          {
+            step: "STEP 2",
+            name: "『どっきどき？！回転寿司（編集：吉田）』",
+            detail: "自ら企画・編集まで手がけるセンスと、メンバーへの鋭いツッコミ＆優しい面倒見の良さを鑑賞。",
+            url: "https://www.youtube.com/results?search_query=M%21LK+%E5%9B%9E%E8%BB%A2%E5%AF%BF%E5%8F%B8+%E7%B7%A8%E9%9B%86+%E5%90%89%E7%94%B0",
+            isDirect: false
+          },
+          {
+            step: "STEP 3",
+            name: "『チラチLOVE』ライブ映像（公式動画）",
+            detail: "面白いお兄さんから一転、ステージ上で圧倒的な色気と実力で輝くギャップに驚く仕上げの1本。",
+            url: "https://www.youtube.com/watch?v=Y6kCZTIkQw4",
+            isDirect: true
+          }
         ]
       },
       actor: {
         title: "ドラマ・俳優姿やソロアーティスト活動に惹かれたあなたへ",
         desc: "作品の世界観に溶け込む誠実な芝居と、作詞・作曲も手がける音楽家としての世界観を深掘りするルートです。",
         steps: [
-          { step: "STEP 1", name: "吉田仁人 - 愛の形 (Official Music Video)", detail: "初主演ドラマ『溺愛 ～実は、最強ヒーロー～』主題歌。凛とした表情での熱唱を堪能。" },
-          { step: "STEP 2", name: "吉田仁人 - 東京（2ndソロEP表題曲）", detail: "作詞・作曲・ギター演奏もこなすシンガーソングライターとしての繊細な音楽世界に触れる。" },
-          { step: "STEP 3", name: "M!LK - 罪と罰と雨とキス (佐野勇斗＆吉田仁人)", detail: "表現者としてのストーリー性と、グループでの華やかなパフォーマンスを味わう。" }
+          {
+            step: "STEP 1",
+            name: "吉田仁人 - 愛の形 (Official Music Video)",
+            detail: "初主演ドラマ『溺愛 ～実は、最強ヒーロー～』主題歌。凛とした表情での熱唱を堪能。",
+            url: "https://www.youtube.com/results?search_query=%E5%90%89%E7%94%B0%E4%BB%81%E4%BA%BA+%E6%84%9B%E3%81%AE%E5%BD%A2+MV",
+            isDirect: false
+          },
+          {
+            step: "STEP 2",
+            name: "吉田仁人 - 東京（2ndソロEP表題曲）",
+            detail: "作詞・作曲・ギター演奏もこなすシンガーソングライターとしての繊細な音楽世界に触れる。",
+            url: "https://www.youtube.com/results?search_query=%E5%90%89%E7%94%B0%E4%BB%81%E4%BA%BA+%E6%9D%B1%E4%BA%AC+MV",
+            isDirect: false
+          },
+          {
+            step: "STEP 3",
+            name: "『【歌ってみた】back number / ハッピーエンド』",
+            detail: "物語を紡ぐような表現力豊かなソロボーカルで、アーティスト・吉田仁人の真髄を味わう。",
+            url: "https://youtu.be/OSEU4zXOwvM?si=C7ZBNhlnH61MiRV6",
+            isDirect: true
+          }
         ]
       }
     };
@@ -622,7 +734,7 @@
     let selectedVideoId = "sukisugite_mv";
     let activeFavCategory = "all";
     let favSearchQuery = "";
-    let bookmarkedIds = new Set(["fav1", "fav3"]);
+    let bookmarkedIds = new Set(["fav1", "fav2", "fav3"]);
     let radarChartInstance = null;
     let barChartInstance = null;
 
@@ -767,6 +879,12 @@
         <p class="mt-3 text-xs sm:text-sm text-stone-700 leading-relaxed bg-white/80 p-3 rounded-lg border border-amber-200/70">
           ${video.highlight}
         </p>
+        <div class="mt-3.5">
+          <a href="${video.url}" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+            <span>▶</span>
+            <span>YouTubeでこの動画を検索・視聴する</span>
+          </a>
+        </div>
       `;
     }
 
@@ -775,11 +893,12 @@
       listEl.innerHTML = filtered.map(v => {
         const isSelected = v.id === selectedVideoId;
         return `
-          <li>
-            <button data-vid="${v.id}" class="quick-vid-btn w-full text-left px-2.5 py-1.5 rounded-lg flex items-center justify-between gap-2 transition ${isSelected ? 'bg-amber-600 text-white font-bold' : 'hover:bg-stone-200/70 text-stone-700'}">
+          <li class="flex items-center gap-1">
+            <button data-vid="${v.id}" class="quick-vid-btn flex-1 min-w-0 text-left px-2.5 py-1.5 rounded-lg flex items-center justify-between gap-2 transition ${isSelected ? 'bg-amber-600 text-white font-bold' : 'hover:bg-stone-200/70 text-stone-700'}">
               <span class="truncate">${v.shortLabel}</span>
               <span class="flex-shrink-0 font-mono text-[11px] ${isSelected ? 'text-amber-100' : 'text-stone-500'}">${v.views.toLocaleString()}万</span>
             </button>
+            <a href="${v.url}" target="_blank" rel="noopener noreferrer" title="YouTubeで開く" class="flex-shrink-0 px-2 py-1.5 rounded-lg bg-white border border-stone-200 text-red-600 hover:bg-red-50 text-[11px] font-bold transition">▶</a>
           </li>
         `;
       }).join("");
@@ -846,7 +965,7 @@
                 },
                 label: (context) => {
                   const idx = context.dataIndex;
-                  return `再生数: ${getFilteredVideos()[idx].viewsText}（クリックで詳細）`;
+                  return `再生数: ${getFilteredVideos()[idx].viewsText}（クリックで詳細＆視聴リンク）`;
                 }
               }
             }
@@ -915,7 +1034,10 @@
           <div class="bg-[#FAF8F5] rounded-xl p-5 border ${isBookmarked ? 'border-amber-400 ring-1 ring-amber-300' : 'border-stone-200/80'} flex flex-col justify-between transition hover:shadow-sm">
             <div>
               <div class="flex items-center justify-between gap-2 mb-2.5">
-                <span class="px-2.5 py-0.5 rounded-md bg-white border border-stone-200 text-stone-700 text-xs font-semibold">${item.categoryLabel}</span>
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="px-2.5 py-0.5 rounded-md bg-white border border-stone-200 text-stone-700 text-xs font-semibold">${item.categoryLabel}</span>
+                  ${item.isDirect ? '<span class="px-2 py-0.5 rounded-md bg-red-100 text-red-700 text-[11px] font-bold">直リンク有</span>' : ''}
+                </div>
                 <button data-favid="${item.id}" class="bookmark-toggle-btn px-2.5 py-1 rounded-full text-xs font-bold transition ${isBookmarked ? 'bg-amber-500 text-white' : 'bg-white text-stone-600 border border-stone-200 hover:bg-amber-50'}">
                   ${isBookmarked ? '★ マイリスト済' : '☆ 気になる'}
                 </button>
@@ -928,6 +1050,12 @@
               <p class="text-xs sm:text-sm text-stone-700 leading-relaxed bg-white p-3 rounded-lg border border-stone-200/70">
                 ${item.reason}
               </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-stone-200/70">
+              <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold transition shadow-sm ${item.isDirect ? 'bg-red-600 hover:bg-red-700 text-white' : 'bg-slate-800 hover:bg-slate-900 text-white'}">
+                <span>▶</span>
+                <span>${item.isDirect ? 'YouTubeで今すぐ観る' : 'YouTubeで関連動画を検索して観る'}</span>
+              </a>
             </div>
           </div>
         `;
@@ -978,10 +1106,19 @@
         </div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
           ${route.steps.map(s => `
-            <div class="bg-slate-900/90 p-4 rounded-xl border border-slate-700/80">
-              <div class="inline-block px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 text-xs font-extrabold mb-2">${s.step}</div>
-              <div class="font-bold text-sm text-white mb-1.5">${s.name}</div>
-              <p class="text-xs text-stone-300 leading-relaxed">${s.detail}</p>
+            <div class="bg-slate-900/90 p-4 rounded-xl border border-slate-700/80 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span class="inline-block px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 text-xs font-extrabold">${s.step}</span>
+                  ${s.isDirect ? '<span class="text-[11px] font-bold text-red-400">● 直接リンク</span>' : ''}
+                </div>
+                <div class="font-bold text-sm text-white mb-1.5">${s.name}</div>
+                <p class="text-xs text-stone-300 leading-relaxed mb-4">${s.detail}</p>
+              </div>
+              <a href="${s.url}" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs font-bold transition ${s.isDirect ? 'bg-red-600 hover:bg-red-700 text-white' : 'bg-slate-700 hover:bg-slate-600 text-amber-300'}">
+                <span>▶</span>
+                <span>${s.isDirect ? 'YouTubeで直接視聴する' : 'YouTubeで検索して視聴'}</span>
+              </a>
             </div>
           `).join("")}
         </div>
